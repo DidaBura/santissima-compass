@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Santissima Compass</title>
+<meta name="claude:search" content="Un test ironico in italiano, tipo political compass, per amici di parrocchia. Si risponde a 20 domande chiuse su quattro pagine e si finisce su un grafico a quattro quadranti colorati con due assi, parrocchianità e catecumenalità, e nove profili. Ha l'aspetto di un sito web classico: fondo bianco, menu azzurro, caratteri con grazie. Si possono salvare sul grafico anche gli amici che giocano dallo stesso dispositivo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap">
+<style>
+:root{color-scheme:light;--r:#ff7575;--b:#42aaff;--g:#9aed97;--v:#c09aec;--sans:-apple-system,BlinkMacSystemFont,"avenir next",avenir,"helvetica neue",helvetica,ubuntu,roboto,noto,"segoe ui",arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#333;font:19px/1.5 "Times New Roman",Times,serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,Times,serif;color:#444;line-height:1.2;margin:0 0 16px;outline:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:24px}
+p{margin:0 0 18px}
+a,.link{color:#00e}
+button,input,nav,label,.plot,.bars{font-family:var(--sans);font-size:16px}
+button{cursor:pointer;min-height:44px;padding:8px 18px;background:#f4f4f4;color:#111;border:1px solid #777;border-radius:3px}
+button:hover{background:#cdecff}
+button.go{font-weight:700}
+:focus-visible{outline:3px solid #00449e;outline-offset:2px}
+/* menu */
+nav{background:#cdecff}
+nav summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 16px;background:#fff;cursor:pointer;list-style:none}
+nav summary::-webkit-details-marker{display:none}
+nav h2{font:700 16px var(--sans);background:#f4f4f4;margin:4px;padding:9px;text-align:center;color:#333}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:0;color:#333}
+nav button:hover{background:#fff}
+nav button[aria-current=page]{font-weight:700}
+nav p{padding:8px 18px;margin:0;font-size:15px}
+#team div{display:flex;align-items:center;padding-left:18px}
+#team span{flex:1;overflow-wrap:anywhere}#team button{width:auto;text-decoration:underline}
+main{max-width:832px;margin:auto;padding:24px 16px 48px}
+@media(min-width:900px){
+ .wrap{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh}
+ nav summary{display:none}main{width:100%;padding:28px 32px 56px}
+}
+/* testata */
+.mast{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:32px;font:26px/1.2 Georgia,Times,serif;color:#555}
+.mast svg{width:52px;flex:none}
+.mast i{display:block;border-top:1px solid #999;margin-top:3px;font:24px/1.4 Parisienne,cursive}
+@media(max-width:480px){.mast{font-size:21px;gap:10px}.mast i{font-size:20px}.mast svg{width:44px}}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px;margin:0 auto 32px}
+.stamps svg{display:block;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.box{border:1px solid;padding:24px;margin:28px 0}
+/* grafico */
+.plot{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;gap:4px;max-width:520px;margin:0 auto 28px;font-weight:700;color:#555;text-align:center}
+.plot>*{grid-column:2}
+.plot .l,.plot .r{writing-mode:vertical-rl;grid-row:2}
+.plot .l{grid-column:1;transform:rotate(180deg)}.plot .r{grid-column:3}
+.grid{grid-row:2;position:relative;aspect-ratio:1}
+.grid svg{position:absolute;inset:0;width:100%;height:100%}
+.grid em{position:absolute;color:#000050;font-size:13px;line-height:1}
+.grid .ex{left:6px;bottom:calc(50% + 5px)}.grid .ey{writing-mode:vertical-rl;left:calc(50% + 5px);top:6px}
+.zone{position:absolute;width:40%;transform:translate(-50%,-50%);color:#111;font-size:15px;line-height:1.2}
+.pt{position:absolute;width:0;height:0}
+.pt i{position:absolute;width:14px;height:14px;left:-7px;top:-7px;border-radius:50%;background:#fff;border:2px solid #000}
+.pt.me{z-index:2}.pt.me i{width:20px;height:20px;left:-10px;top:-10px;background:#e00000}
+.pt b{position:absolute;bottom:12px;white-space:nowrap;background:#fff;color:#111;border:1px solid #555;font-size:13px;line-height:1;padding:3px 5px;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.pt.low b{bottom:auto;top:12px}
+/* domande */
+fieldset{border:2px groove #f0f0f0;margin:0 0 6px;padding:12px;display:grid;gap:4px 24px;align-items:center}
+fieldset.miss{border:2px solid #c00000}
+fieldset p{margin:0;padding:8px}
+fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 8px;font-weight:700;color:#111;cursor:pointer;line-height:1.25}
+fieldset label:hover{background:#cdecff}
+fieldset input{width:18px;height:18px;margin:0;flex:none;accent-color:#00449e}
+@media(min-width:620px){fieldset{grid-template-columns:minmax(0,1fr) 280px}fieldset p{padding:16px}fieldset label{min-height:36px}}
+#pages{margin:24px 0}
+.err{color:#c00000;font-weight:700}
+#who{min-height:44px;padding:8px 12px;border:1px solid #777;border-radius:3px;background:#fff;color:#111;flex:1 1 160px}
+dl{margin:0}dt{font:700 20px Georgia,Times,serif;color:#444}dd{margin:4px 0 20px}
+dt::before{content:"";display:inline-block;width:14px;height:14px;margin-right:10px;background:var(--c)}
+footer{border-top:1px solid #999;margin-top:40px;padding-top:14px;font-size:15px;color:#555}
+</style></head><body><div class="wrap">
+<nav aria-label="Menu"><details id="menu"><summary><svg width="24" height="22" aria-hidden="true"><path fill="#ff7575" d="M0 0h24v4H0z"/><path fill="#9aed97" d="M0 6h24v4H0z"/><path fill="#c09aec" d="M0 12h24v4H0z"/><path fill="#42aaff" d="M0 18h24v4H0z"/></svg>Apri il menu</summary>
+ <h2>Il test</h2>
+ <button data-v="home">Pagina iniziale</button><button data-v="quiz">Fai il test</button><button data-v="res" id="navres">Il tuo risultato</button><button data-v="prof">I nove profili</button>
+ <h2>Sul grafico</h2><div id="team"></div>
+</details></nav>
+<main>
+<div class="mast"><svg viewBox="0 0 52 52" aria-hidden="true"><path fill="#ff7575" d="M0 0h23v17H0z"/><path fill="#42aaff" d="M29 0h23v17H29z"/><path fill="#9aed97" d="M0 23h23v29H0z"/><path fill="#c09aec" d="M29 23h23v29H29z"/></svg><span>Santissima Compass<i>di parrocchia e di cammino</i></span></div>
+
+<section id="home">
+ <div class="stamps" id="stamps" aria-hidden="true"></div>
+ <h1 tabindex="-1">Quanto sei di parrocchia, quanto sei di Cammino?</h1>
+ <p>Dire “vado in chiesa” non basta. C’è chi monta gli stand della festa e chi conosce tutti i canti di Kiko, chi fa entrambe le cose e chi passa a Natale. Rispondi a <span id="tot"></span> domande e trova il tuo posto sul grafico.</p>
+ <div class="row"><button class="go" id="start">Inizia il test</button><button id="resume" hidden>Riprendi da dove eri</button></div>
+ <div class="plot" id="plot0"></div>
+ <p>È un gioco: misura le presenze, non la fede.</p>
+</section>
+
+<section id="quiz" hidden>
+ <h1 tabindex="-1">Test</h1><h2 id="count"></h2>
+ <form id="form" novalidate><div id="qs"></div><p class="err" id="err" role="alert"></p>
+ <div class="row" id="pages"><button type="button" id="back">Pagina precedente</button><button class="go" id="next"></button></div></form>
+</section>
+
+<section id="res" hidden>
+ <h1 tabindex="-1">La tua bussola</h1>
+ <h2>Parrocchianità: <span id="sx"></span><br>Catecumenalità: <span id="sy"></span></h2>
+ <div class="plot" id="plot1"></div>
+ <div class="box" id="card"><h2 id="name"></h2><p id="desc" style="margin:0"></p></div>
+ <form class="row" id="save"><input id="who" maxlength="20" placeholder="Il tuo nome" aria-label="Il tuo nome" autocomplete="off"><button class="go">Resta sul grafico</button></form>
+ <p>Salva il nome e passa il telefono: i risultati restano solo su questo dispositivo.</p>
+ <div class="row"><button id="copy">Copia risultato</button><button id="edit">Rivedi le risposte</button><button id="again">Nuovo giocatore</button></div>
+ <p id="msg" role="status"></p>
+</section>
+
+<section id="prof" hidden><h1 tabindex="-1">I nove profili</h1><dl id="list"></dl></section>
+<footer>Gioco tra amici ispirato a The Political Compass, con cui non ha alcun legame.</footer>
+</main></div>
+<script>{
+/* ===== DOMANDE =====
+   q: testo; x / y: peso su parrocchianità / catecumenalità;
+   a: risposte [testo, punti da 0 a 1, eventuale bonus di parrocchianità];
+   il bonus si aggiunge ai punti ma non al massimo (tetto a 100). Si possono aggiungere o togliere:
+   ogni asse viene ricalcolato da 0 a 100. */
+const four=['Mai','A volte','Spesso','Sempre'].map((t,i)=>[t,i/3]);
+const times=['0','1 o 2 volte','3 o 4 volte','5 volte o più'].map((t,i)=>[t,i/3]);
+const Q=[
+{q:'Quanto frequenti il Torneo del campetto?',x:1,a:four},
+{q:'Quante volte all’anno aiuti Romano a disporre le sedie per gli incontri del Cammino in chiesa superiore?',y:1,a:[['0',0],['1',1/3],['2',2/3],['3 o più',1]]},
+{q:'Vai alla messa della domenica in parrocchia?',x:1,a:four},
+{q:'Quante volte vai alle lodi del Cammino nei periodi di Quaresima e Avvento?',y:1,a:times},
+{q:'Canti nel coro?',x:1,a:[['Sì, sempre',1],['Sì, a volte',.5],['No, mai',0]]},
+{q:'Partecipi alla celebrazione della Parola infrasettimanale con una comunità?',y:1,a:four},
+{q:'Quante volte all’anno, in media, partecipi alle veglie di preghiera e agli incontri diocesani?',x:1,a:times},
+{q:'Il sabato sera sei all’Eucaristia con una comunità del Cammino?',y:1,a:four},
+{q:'C’è una festa in parrocchia. Tu dove sei?',x:1,a:[['Quale festa?',0],['Passo a mangiare',1/3],['Do una mano a un turno',2/3],['Monto, servo e smonto',1]]},
+{q:'Quante convivenze del Cammino fai in un anno?',y:1,a:times},
+{q:'Fai il catechista, l’educatore o l’animatore in parrocchia?',x:1,a:[['No, mai fatto',0],['L’ho fatto in passato',1/3],['Do una mano ogni tanto',2/3],['Sì, stabilmente',1]]},
+{q:'Quanti canti di Kiko sai a memoria?',y:1,a:[['Chi è Kiko?',0],['Un paio di ritornelli',1/3],['Una decina',2/3],['Conosco anche gli accordi',1]]},
+{q:'La messa è finita. Quanto resti sul sagrato?',x:1,a:[['Sono già in macchina',0],['Due saluti e via',1/3],['Una ventina di minuti',2/3],['Finché non chiudono il cancello',1]]},
+{q:'Ti capita di preparare le celebrazioni con il tuo gruppo di comunità?',y:1,a:four},
+{q:'Serve qualcuno per pulizie, Caritas o piccoli lavori. Ti fai avanti?',x:1,a:four},
+{q:'Come vivi la Veglia pasquale?',y:1,a:[['Non ci vado',0],['In parrocchia, e poi a letto',0,1],['Con la comunità, qualche volta',2/3],['Con la comunità, fino all’ultimo canto',1]]},
+{q:'Quanto sei aggiornato sugli avvisi della parrocchia?',x:1,a:[['Per niente',0],['Poco',1/3],['Abbastanza',2/3],['Molto: li so prima che li leggano',1]]},
+{q:'Quanto hai voglia di condividere la tua esperienza con gli altri?',x:.5,y:1,a:[['Molto',1],['Abbastanza',2/3],['Poco',1/3],['Per niente',0]]},
+{q:'Hai mai partecipato attivamente alla Festa dei ragazzi?',x:1,a:[['No, mai',0],['Una volta',1/3],['Qualche volta',2/3],['Quasi ogni anno',1]]},
+/* questa domanda per ora non dà punti */
+{q:'Quanto abiti lontano dalla Santissima?',a:[['Sento le campane dal letto',0],['Ci arrivo a piedi',0],['Mi serve un passaggio o la macchina',0]]}
+];
+/* ===== PROFILI ===== righe dall'alto (molto Cammino) al basso, colonne da poca a molta parrocchia */
+const P=[
+[['Catecumeno doc','La tua settimana ha già i suoi giorni: Parola, Eucaristia, convivenza. In parrocchia ti conoscono soprattutto come “quello che chiede la sala”.'],
+ ['Custode delle sedie','Vivi il Cammino e in parrocchia sai dove si accendono le luci. Se manca una sedia, la gente guarda te.'],
+ ['L’Onnipresente','Campetto, coro, comunità, convivenze. In parrocchia ti vedono sempre, a casa hanno iniziato a chiedere tue notizie.']],
+[['Figlio del Cammino','Agli incontri del Cammino ci vai, un po’ per abitudine e un po’ perché ci tengono i tuoi. Per organizzare e fare servizio in parrocchia, invece, la Santissima è sempre troppo lontana: quando arrivi tu, le sedie sono già a posto.'],
+ ['L’Equilibrista','Un piede in parrocchia e uno in comunità, al centro esatto del campo. Quando c’è da mediare, chiamano te.'],
+ ['Jolly del parroco','La parrocchia è casa tua e con il Cammino vai d’accordo. Ti hanno già chiesto “un piccolo favore” almeno tre volte questo mese.']],
+[['Ospite delle grandi feste','Natale, Pasqua e qualche battesimo. Giochi vicino alla linea laterale, ma la porta è aperta e una sedia per te si trova.'],
+ ['Parrocchiano della domenica','Ci sei, saluti, dai una mano quando capita. Se qualcuno dice “risonanza”, pensi alla chitarra.'],
+ ['Colonna della parrocchia','Se domani sparissi, salterebbero coro, festa e torneo. Il Cammino lo conosci: è quello che c’è in sala quando la sala serve a te.']]];
+
+const PER=5; /* domande per pagina */
+const $=i=>document.getElementById(i),KEY='bussola-v1',band=v=>v<100/3?0:v<200/3?1:2;
+const VIEWS=['home','quiz','res','prof'];
+let s={ans:[],i:0,view:'home',team:[],who:''};
+try{s={...s,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+/* v:2 = le ultime due domande sono cambiate: le vecchie risposte 19 e 20 non valgono più */
+const migrate=o=>{if(o.v!==2){o.ans=o.ans.slice(0,18);o.i=Math.min(o.i,Math.max(0,o.ans.length-1));o.v=2}return o};
+s=migrate(s);
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const axis=k=>{let n=0,d=0;Q.forEach((q,i)=>{const w=q[k]||0;d+=w;const a=q.a[s.ans[i]];n+=w*(a?.[1]??0)+(k=='x'&&a?.[2]||0)});return Math.min(100,Math.round(n/d*100))};
+const done=()=>Q.every((_,i)=>s.ans[i]!=null);
+const profile=(x,y)=>P[2-band(y)][band(x)];
+const tint=(x,y)=>y>=50?(x<50?'r':'b'):(x<50?'g':'v');
+
+/* francobolli: [colore, disegno] */
+const W='fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+const S=[
+['r','<path fill="#fff" d="M50 14a7 7 0 0 1 7 8c14 4 19 16 19 32 0 12 4 17 10 23H14c6-6 10-11 10-23 0-16 5-28 19-32a7 7 0 0 1 7-8z"/><circle cx="50" cy="86" r="8" fill="#fff"/>'],
+['r','<path fill="#fff" d="M40 42h20v46H40zM50 8c10 13 11 18 11 21a11 11 0 0 1-22 0c0-3 1-8 11-21z"/><path fill="#fff" d="M28 88h44v6H28z"/>'],
+['b','<circle cx="50" cy="50" r="38" fill="#fff"/><path fill="#42aaff" d="M50 33l16 12-6 19H40l-6-19zM50 12l12 8-12 8-12-8zM14 42l12-2 3 14-11 9zM86 42l-12-2-3 14 11 9zM30 82l2-13 14 4v14zM70 82l-2-13-14 4v14z"/>'],
+['b','<path '+W+' d="M30 12v76M30 54h38v34M30 14h4M68 54v0M30 72h38"/><path fill="#fff" d="M27 14h9v30h-9zM27 50h44v9H27z"/>'],
+['g','<g transform="rotate(38 50 50)"><path fill="#fff" d="M46 2h8v44h-8zM43 0h14v12H43z"/><path fill="#fff" d="M50 40c12 0 16 6 14 14-2 6 8 9 8 22 0 14-10 20-22 20s-22-6-22-20c0-13 10-16 8-22-2-8 2-14 14-14z"/><circle cx="50" cy="64" r="8" fill="#9aed97"/></g>'],
+['g','<path fill="#fff" d="M10 24c16-6 30-4 38 4v54c-8-8-22-10-38-4zM90 24c-16-6-30-4-38 4v54c8-8 22-10 38-4z"/><path stroke="#9aed97" stroke-width="4" d="M71 34v32M61 45h20"/>'],
+['v','<path fill="#fff" d="M48 6h4v8h7v4h-7v10l22 18v14h18v32H58V74a8 8 0 0 0-16 0v18H8V60h18V46l22-18V18h-7v-4h7z"/><circle cx="50" cy="48" r="7" fill="#c09aec"/>'],
+['v','<path fill="#fff" d="M20 42h50v22a22 22 0 0 1-22 22h-6a22 22 0 0 1-22-22z"/><path '+W+' d="M70 49h6a10 10 0 0 1 0 20h-7M36 32c-6-8 6-10 0-18M54 32c-6-8 6-10 0-18"/>']];
+$('stamps').innerHTML=[0,1,2,3,4,5,6,7].map(i=>`<svg viewBox="0 0 100 100"><path fill="var(--${S[i][0]})" d="M0 0h100v100H0z"/>${S[i][1]}</svg>`).join('');
+
+const GRID='<svg viewBox="0 0 400 400" aria-hidden="true"><path fill="#ff7575" d="M0 0h200v200H0z"/><path fill="#42aaff" d="M200 0h200v200H200z"/><path fill="#9aed97" d="M0 200h200v200H0z"/><path fill="#c09aec" d="M200 200h200v200H200z"/><path stroke="#b8b8b8" vector-effect="non-scaling-stroke" d="'+Array.from({length:21},(_,i)=>`M${i*20} 0v400M0 ${i*20}h400`).join('')+'"/><path stroke="#000" stroke-width="2.5" d="M200 0v400M0 200h400"/></svg>';
+function plot(el,me){
+ el.innerHTML='<div>Tanto Cammino</div><div class="l">Poca parrocchia</div><div class="grid">'+GRID+'<em class="ex">←parrocchianità→</em><em class="ey">←catecumenalità→</em></div><div class="r">Tanta parrocchia</div><div>Poco Cammino</div>';
+ const g=el.querySelector('.grid');
+ if(!me&&!s.team.length)g.insertAdjacentHTML('beforeend',[[P[0][0],27,25],[P[0][2],77,25],[P[2][0],25,75],[P[2][2],77,75]].map(([p,x,y])=>`<div class="zone" style="left:${x}%;top:${y}%">${p[0]}</div>`).join(''));
+ const add=(t,mine)=>{const d=document.createElement('div'),l=document.createElement('b');
+  d.className='pt'+(mine?' me':'')+(t.y>85?' low':'');d.style.left=t.x+'%';d.style.top=100-t.y+'%';
+  d.append(document.createElement('i'),l);l.textContent=t.n;l.style.transform=`translateX(-${t.x}%)`;g.append(d)};
+ s.team.forEach(t=>{if(!me||t.id!==s.saved)add(t)});
+ if(me)add(me,1);
+}
+function team(){
+ $('team').replaceChildren(...s.team.map(t=>{const d=document.createElement('div'),n=document.createElement('span'),b=document.createElement('button');
+  n.textContent=t.n;b.textContent='Togli';b.setAttribute('aria-label','Togli '+t.n);
+  b.onclick=()=>{s.team=s.team.filter(o=>o!==t);if(t.id===s.saved)s.saved=null;show(s.view)};d.append(n,b);return d}));
+ if(!s.team.length)$('team').innerHTML='<p>Ancora nessuno. Finito il test, salva il tuo nome.</p>';
+}
+function show(v,focus){
+ if(!VIEWS.includes(v)||v=='res'&&!done())v='home';
+ s.view=v;keep();team();
+ VIEWS.forEach(k=>$(k).hidden=k!==v);
+ $('navres').hidden=!done();
+ document.querySelectorAll('nav [data-v]').forEach(b=>b.dataset.v==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(v=='home'){plot($('plot0'));$('resume').hidden=!s.ans.length}
+ if(v=='quiz'){const p=Math.floor(s.i/PER),n=Math.ceil(Q.length/PER);
+  $('count').textContent=`Pagina ${p+1} di ${n}`;$('err').textContent='';
+  $('qs').innerHTML=Q.slice(p*PER,p*PER+PER).map((q,j)=>{const k=p*PER+j;
+   return `<fieldset id="f${k}" role="radiogroup" aria-labelledby="t${k}"><p id="t${k}">${q.q}</p><div>${q.a.map((a,i)=>`<label><input type="radio" name="q${k}" id="q${k}-${i}" value="${i}"${s.ans[k]===i?' checked':''}>${a[0]}</label>`).join('')}</div></fieldset>`}).join('');
+  $('next').textContent=p<n-1?'Pagina successiva':'Vedi il risultato';$('back').hidden=!p}
+ if(v=='res'){const x=axis('x'),y=axis('y'),p=profile(x,y);
+  $('name').textContent=p[0];$('desc').textContent=p[1];$('sx').textContent=x+' su 100';$('sy').textContent=y+' su 100';
+  $('card').style.background=`color-mix(in srgb,var(--${tint(x,y)}) 30%,#fff)`;
+  $('who').value=s.who;plot($('plot1'),{n:s.who||'Tu',x,y})}
+ if(v=='prof')$('list').innerHTML=P.map((r,j)=>r.map((p,i)=>`<dt style="--c:var(--${j==1||i==1?'none,#999':tint(i*50,100-j*50)})">${p[0]}</dt><dd>${p[1]}</dd>`).join('')).join('');
+ if(focus){if(innerWidth<900)$('menu').open=false;$(v).querySelector('h1').focus({preventScroll:true});scrollTo(0,0)}
+}
+const fresh=()=>{s.ans=[];s.i=0;s.who='';s.saved=null;$('msg').textContent='';show('quiz',1)};
+$('tot').textContent=Q.length;
+$('start').onclick=$('again').onclick=fresh;
+$('resume').onclick=()=>show(done()?'res':'quiz',1);
+document.querySelectorAll('nav [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v,1));
+$('qs').onchange=e=>{const k=+e.target.name.slice(1);s.ans[k]=+e.target.value;$('f'+k).classList.remove('miss');$('err').textContent='';keep()};
+$('form').onsubmit=e=>{e.preventDefault();const a=Math.floor(s.i/PER)*PER,z=Math.min(a+PER,Q.length),m=[];
+ for(let k=a;k<z;k++){const no=s.ans[k]==null;$('f'+k).classList.toggle('miss',no);if(no)m.push(k)}
+ if(m.length){$('err').textContent=m.length>1?`Mancano ${m.length} risposte in questa pagina.`:'Manca una risposta in questa pagina.';$(`q${m[0]}-0`).focus({preventScroll:true});$('f'+m[0]).scrollIntoView({block:'center'});return}
+ if(z<Q.length){s.i=z;show('quiz',1)}else show('res',1)};
+$('back').onclick=()=>{s.i=Math.max(0,Math.floor(s.i/PER)*PER-PER);show('quiz',1)};
+$('edit').onclick=()=>{s.i=0;show('quiz',1)};
+$('who').oninput=e=>{s.who=e.target.value;keep()};
+$('save').onsubmit=e=>{e.preventDefault();const n=s.who.trim();if(!n){$('msg').textContent='Scrivi prima un nome.';$('who').focus();return}
+ s.who=n;const t={id:s.saved||Date.now(),n,x:axis('x'),y:axis('y')};
+ s.team=[...s.team.filter(o=>o.id!==t.id),t];s.saved=t.id;$('msg').textContent=`${n} è sul grafico.`;show('res')};
+$('copy').onclick=async()=>{const x=axis('x'),y=axis('y'),t=`Santissima Compass: sono “${profile(x,y)[0]}”. Parrocchianità ${x}/100, catecumenalità ${y}/100. E tu?`;
+ try{await navigator.clipboard.writeText(t);$('msg').textContent='Copiato: incollalo nel gruppo.'}catch{$('msg').textContent=t}};
+/* il menu è sempre aperto sugli schermi larghi */
+const wide=matchMedia('(min-width:900px)'),fit=()=>{$('menu').open=wide.matches};wide.onchange=fit;fit();
+const boot=d=>{if(d?.ans)s=migrate({...s,v:0,...d});show(s.view)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>s);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
