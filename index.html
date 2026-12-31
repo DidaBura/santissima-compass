@@ -113,8 +113,7 @@ footer{border-top:1px solid #999;margin-top:40px;padding-top:14px;font-size:15px
 <script>{
 /* ===== DOMANDE =====
    q: testo; x / y: peso su parrocchianità / catecumenalità;
-   a: risposte [testo, punti da 0 a 1, eventuale bonus di parrocchianità];
-   il bonus si aggiunge ai punti ma non al massimo (tetto a 100). Si possono aggiungere o togliere:
+   a: risposte [testo, punti da 0 a 1]. Si possono aggiungere o togliere:
    ogni asse viene ricalcolato da 0 a 100. */
 const four=['Mai','A volte','Spesso','Sempre'].map((t,i)=>[t,i/3]);
 const times=['0','1 o 2 volte','3 o 4 volte','5 volte o più'].map((t,i)=>[t,i/3]);
@@ -134,7 +133,7 @@ const Q=[
 {q:'La messa è finita. Quanto resti sul sagrato?',x:1,a:[['Sono già in macchina',0],['Due saluti e via',1/3],['Una ventina di minuti',2/3],['Finché non chiudono il cancello',1]]},
 {q:'Ti capita di preparare le celebrazioni con il tuo gruppo di comunità?',y:1,a:four},
 {q:'Serve qualcuno per pulizie, Caritas o piccoli lavori. Ti fai avanti?',x:1,a:four},
-{q:'Come vivi la Veglia pasquale?',y:1,a:[['Non ci vado',0],['In parrocchia, e poi a letto',0,1],['Con la comunità, qualche volta',2/3],['Con la comunità, fino all’ultimo canto',1]]},
+{q:'Come vivi la Veglia pasquale?',y:1,a:[['Non ci vado',0],['Con la comunità, qualche volta',2/3],['Con la comunità, fino all’agape',1]]},
 {q:'Quanto sei aggiornato sugli avvisi della parrocchia?',x:1,a:[['Per niente',0],['Poco',1/3],['Abbastanza',2/3],['Molto: li so prima che li leggano',1]]},
 {q:'Quanto hai voglia di condividere la tua esperienza con gli altri?',x:.5,y:1,a:[['Molto',1],['Abbastanza',2/3],['Poco',1/3],['Per niente',0]]},
 {q:'Hai mai partecipato attivamente alla Festa dei ragazzi?',x:1,a:[['No, mai',0],['Una volta',1/3],['Qualche volta',2/3],['Quasi ogni anno',1]]},
@@ -158,11 +157,15 @@ const $=i=>document.getElementById(i),KEY='bussola-v1',band=v=>v<100/3?0:v<200/3
 const VIEWS=['home','quiz','res','prof'];
 let s={ans:[],i:0,view:'home',team:[],who:''};
 try{s={...s,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-/* v:2 = le ultime due domande sono cambiate: le vecchie risposte 19 e 20 non valgono più */
-const migrate=o=>{if(o.v!==2){o.ans=o.ans.slice(0,18);o.i=Math.min(o.i,Math.max(0,o.ans.length-1));o.v=2}return o};
+/* adatta le risposte salvate con versioni precedenti delle domande.
+   v:2 = cambiate le ultime due domande; v:3 = tolta la seconda risposta sulla Veglia (domanda 16) */
+const migrate=o=>{
+ if(!(o.v>=2)){o.ans=o.ans.slice(0,18);o.i=Math.min(o.i,Math.max(0,o.ans.length-1))}
+ if(!(o.v>=3)&&o.ans[15]!=null){o.ans=[...o.ans];o.ans[15]=[0,null,1,2][o.ans[15]];if(o.ans[15]==null)o.i=15}
+ o.v=3;return o};
 s=migrate(s);
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
-const axis=k=>{let n=0,d=0;Q.forEach((q,i)=>{const w=q[k]||0;d+=w;const a=q.a[s.ans[i]];n+=w*(a?.[1]??0)+(k=='x'&&a?.[2]||0)});return Math.min(100,Math.round(n/d*100))};
+const axis=k=>{let n=0,d=0;Q.forEach((q,i)=>{const w=q[k]||0;d+=w;n+=w*(q.a[s.ans[i]]?.[1]??0)});return Math.round(n/d*100)};
 const done=()=>Q.every((_,i)=>s.ans[i]!=null);
 const profile=(x,y)=>P[2-band(y)][band(x)];
 const tint=(x,y)=>y>=50?(x<50?'r':'b'):(x<50?'g':'v');
